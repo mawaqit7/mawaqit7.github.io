@@ -258,6 +258,8 @@ document.addEventListener("dblclick",e=>{if(!$("set").contains(e.target))full()}
 document.addEventListener("keydown",e=>{if($("set").classList.contains("on")){if(e.key==="Escape")closeSet();return}if(e.key==="f"||e.key==="F"||e.key==="ب")full();else openSet()});
 
 render();setInterval(render,1000);
+/* auto-refresh every 30 min so remote edits reach the screen; skipped near adhan/iqama */
+setInterval(()=>{const c=document.body.className;if(/near|adhan|iqama/.test(c)||$("set").classList.contains("on"))return;location.reload()},30*6e4);
 }
 </script>
 </body>

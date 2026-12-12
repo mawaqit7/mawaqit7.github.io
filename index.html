@@ -14,38 +14,50 @@ body{font-family:"IBM Plex Sans Arabic","Segoe UI","SF Arabic","Geeza Pro","Noto
 .n{font-family:Num,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 #bg{position:fixed;inset:0;background:radial-gradient(60vmax 45vmax at 50% 46%,var(--glow),transparent 70%);transition:background 4s}
 #stage{position:fixed;inset:3vmin 4vmin;display:grid;grid-template-rows:auto 1fr auto;transition:transform 2s,opacity 2s}
-.top{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:4.2vmin;gap:3vmin}
-.top .clock{font-size:8vmin;color:var(--ink);font-weight:400;letter-spacing:.01em;line-height:1}
+.top{display:flex;justify-content:space-between;align-items:flex-start;color:var(--dim);gap:3vmin}
+.date{line-height:1.25}.date .d1{font-size:5.2vmin;color:var(--ink);font-weight:500}.date .d1 small{font-size:.62em;color:var(--dim);font-weight:400;margin-inline-start:.4em}.date .d2{font-size:3.7vmin;color:var(--dim)}
+.top .clock{font-size:10.5vmin;color:var(--ink);font-weight:400;letter-spacing:.01em;line-height:1}
 .top .clock small{font-family:inherit;font-size:.5em;margin-inline-start:.3em;color:var(--dim)}
 .mid{display:grid;place-content:center;text-align:center;gap:.6vmin}
-.lab{font-size:5.6vmin;color:var(--dim);font-weight:400;transition:all 1.5s}
-.name{font-size:16vmin;font-weight:600;line-height:1.05;transition:all 1.5s}
-.cd{font-size:28vmin;font-weight:400;line-height:.95;letter-spacing:-.02em;transition:font-size 1.5s,color 1.5s}
-.units{display:flex;justify-content:center;gap:18vmin;color:var(--dim);font-size:3.8vmin;margin-top:.4vmin}
-.sub{font-size:4.6vmin;color:var(--dim);margin-top:1vmin}
+.lab{font-size:6.6vmin;color:var(--dim);font-weight:400;transition:all 1.5s}
+.name{font-size:15vmin;font-weight:600;line-height:1.05;transition:all 1.5s}
+.cd{font-size:21vmin;font-weight:400;line-height:.95;letter-spacing:-.02em;transition:font-size 1.5s,color 1.5s}
+.units{display:flex;justify-content:center;gap:12vmin;color:var(--dim);font-size:3.6vmin;margin-top:.4vmin}
+.sub{font-size:5.6vmin;color:var(--dim);margin-top:1vmin}
 .sub b{color:var(--ink);font-weight:500}
-/* prayer row */
-.rib{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.6vmin;transition:opacity 2s}
-.pc{text-align:center;padding:1.6vmin 0 .6vmin;border-top:.8vmin solid var(--c);border-radius:.6vmin;opacity:.55;transition:opacity 1s}
-.pc .t{font-size:6.2vmin;color:var(--ink);line-height:1.1}
-.pc .p{font-size:4.2vmin;color:var(--dim)}
-.pc.next{opacity:1;background:#ffffff0d}.pc.next .p{color:var(--acc)}
-.pc.past{opacity:.3}
+/* sky ribbon */
+.rib{position:relative;height:19vmin;transition:opacity 2s}
+.track{position:absolute;inset-inline:0;top:8.2vmin;height:1.3vmin;border-radius:1vmin}
+.mk{position:absolute;top:0;transform:translateX(50%);text-align:center;width:18vmin;transition:opacity 1s}
+.mk .t{font-size:5vmin;color:var(--ink);line-height:1.1}
+.mk .p{font-size:4vmin;color:var(--dim);margin-top:4.6vmin}
+.mk::before{content:"";position:absolute;left:50%;top:7.6vmin;width:2.5vmin;height:2.5vmin;margin-left:-1.25vmin;border-radius:50%;background:var(--bg);border:.45vmin solid #ffffff88}
+.mk.next .p{color:var(--acc);font-weight:600}.mk.next::before{border-color:var(--acc);background:var(--acc)}
+.mk.past{opacity:.4}
+.now{position:absolute;top:7.2vmin;width:3.4vmin;height:3.4vmin;margin-right:-1.7vmin;border-radius:50%;background:#fff3d6;box-shadow:0 0 3vmin 1vmin #f6c77a88;transition:right 1s}
+/* dome layout */
+#dome{position:fixed;inset:0;pointer-events:none;transition:opacity 2s}
+body.lay-dome .rib{display:none}
+body:not(.lay-dome) #dome{display:none}
+body.lay-dome .mid{padding-top:12vmin}
+body.near #dome,body.adhan #dome,body.iqama #dome{opacity:.35}
+body.pray #dome{opacity:0}
 /* states */
 body.near .lab{font-size:7vmin;color:var(--acc)}
-body.near .cd{font-size:35vmin;color:var(--acc)}
+body.near .cd{font-size:30vmin;color:var(--acc)}
 body.near .rib{opacity:.35}
 body.adhan .name{font-size:22vmin;animation:breathe 4s ease-in-out infinite}
 body.adhan .cd,body.adhan .units{display:none}
 body.adhan .rib{opacity:.25}
-body.iqama .cd{font-size:36vmin}
+body.iqama .cd{font-size:30vmin}
 body.iqama .rib{opacity:.3}
 body.pray{--ink:#6d6a63;--dim:#3e403e}
 body.pray .cd,body.pray .units,body.pray .rib{opacity:0}
 body.night{--bg:#000;--ink:#7d5f3e;--dim:#4a3a29;--acc:#a06e3c;--glow:#00000000}
 body.night .rib{opacity:0}
 body.night .name{font-size:16vmin}
-body.night .cd{font-size:30vmin}
+body.night .cd{font-size:24vmin}
+body.night #dome{opacity:0}
 body.night.wake{--ink:#c29a69;--dim:#6e5940;--acc:#d0955a}
 @keyframes breathe{50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -68,8 +80,9 @@ body.night.wake{--ink:#c29a69;--dim:#6e5940;--acc:#d0955a}
 </head>
 <body>
 <div id="bg"></div>
+<svg id="dome" aria-hidden="true"></svg>
 <main id="stage">
-  <div class="top"><div><span id="city"></span> · <span id="hij"></span></div><div class="clock n" id="clock"></div></div>
+  <div class="top"><div class="date"><div class="d1" id="d1"></div><div class="d2" id="d2"></div></div><div class="clock n" id="clock"></div></div>
   <div class="mid">
     <div class="lab" id="lab">…</div>
     <div class="name" id="name"></div>
@@ -77,7 +90,7 @@ body.night.wake{--ink:#c29a69;--dim:#6e5940;--acc:#d0955a}
     <div class="units" id="units"></div>
     <div class="sub" id="sub"></div>
   </div>
-  <div class="rib" id="rib"></div>
+  <div class="rib" id="rib"><div class="track" id="track"></div><div id="mks"></div><div class="now" id="now"></div></div>
 </main>
 
 <div id="set" role="dialog" aria-label="الإعدادات"><div class="box">
@@ -91,6 +104,7 @@ body.night.wake{--ink:#c29a69;--dim:#6e5940;--acc:#d0955a}
     <div><label for="sNear">يبدأ العدّ الكبير قبل الأذان بـ (دقيقة)</label><input id="sNear" type="number" min="1" max="60"></div>
     <div><label for="sFmt">صيغة الوقت</label><select id="sFmt"><option value="12">12 ساعة</option><option value="24">24 ساعة</option></select></div>
   </div>
+  <label for="sLay">شكل الخط الزمني</label><select id="sLay"><option value="dome">قبّة السماء</option><option value="rib">شريط الأفق</option></select>
   <label class="sw"><input type="checkbox" id="sNight"> الوضع الليلي الخافت (من بعد العشاء بساعة إلى قبل الفجر)</label>
   <label class="sw"><input type="checkbox" id="sChime"> نغمة هادئة قبل الأذان بـ ١٠ دقائق وعند دخول الوقت</label>
   <div class="acts"><button class="pri" id="sSave">حفظ</button><button id="sFull">ملء الشاشة</button><button id="sClose">إغلاق</button></div>
@@ -105,7 +119,7 @@ const CITIES=[["الرياض",24.7136,46.6753],["الزلفي",26.2994,44.8156],
 const KEYS=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
 const NAMES={fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
 const PR=["fajr","dhuhr","asr","maghrib","isha"];
-const DEF={city:0,iq:{fajr:25,dhuhr:20,asr:20,maghrib:10,isha:20},adj:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},near:15,fmt:"12",night:true,chime:false};
+const DEF={city:0,iq:{fajr:25,dhuhr:20,asr:20,maghrib:10,isha:20},adj:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},near:15,fmt:"12",night:true,chime:false,lay:"dome"};
 let C=JSON.parse(JSON.stringify(DEF));
 try{const t=localStorage.getItem("mawaqit");if(t)C=Object.assign(C,JSON.parse(t))}catch(e){}
 
@@ -189,10 +203,10 @@ function chime(id,hi){
 function setCls(c){document.body.className=c}
 function render(){
   const now=Date.now(),ev=events(now),T=timesFor(now);
-  const c=CITIES[C.city]||CITIES[0];$("city").textContent=c[0];
-  {let h="",g="";const dt=new Date(now);try{h=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Riyadh"}).format(dt)}catch(e){}
-  try{g=new Intl.DateTimeFormat("ar-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Riyadh"}).format(dt)}catch(e){const k=ksa(now);g=k.getUTCDate()+"/"+(k.getUTCMonth()+1)+"/"+k.getUTCFullYear()}
-  if(h&&!/هـ/.test(h))h+=" هـ";$("hij").textContent=h+(h&&g?"  ·  ":"")+g+(g?" م":"")}
+  const c=CITIES[C.city]||CITIES[0];
+  {const dt=new Date(now),F=(l,o)=>{try{return new Intl.DateTimeFormat(l,Object.assign({timeZone:"Asia/Riyadh"},o)).format(dt)}catch(e){return""}};
+   const wd=F("ar-SA",{weekday:"long"}),hd=F("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long"}),hy=F("ar-SA-u-ca-islamic-umalqura-nu-latn",{year:"numeric"}).replace(/[^0-9]/g,""),g=F("ar-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric"});
+   $("d1").innerHTML=(wd?wd+"، ":"")+hd+(hy?"<small>"+hy+" هـ</small>":"");$("d2").textContent=(g?g+" م":"")+"  ·  "+c[0];}
   const ft=fmtT(now);$("clock").innerHTML=Array.isArray(ft)?ft[0]+"<small>"+ft[1]+"</small>":ft;
 
   const pr=ev.filter(e=>e.k!=="sunrise");
@@ -218,19 +232,43 @@ function render(){
   const nextFajr=ev.find(e=>e.k==="fajr"&&e.t>now),lastIsha=ev.filter(e=>e.k==="isha"&&e.t<=now).pop();
   const lastFajr=ev.filter(e=>e.k==="fajr"&&e.t<=now).pop();
   if(C.night&&lastIsha&&nextFajr&&(!lastFajr||lastIsha.t>lastFajr.t)&&now-lastIsha.t>60*6e4){cls+=" night";if(nextFajr.t-now<20*6e4)cls+=" wake"}
-  setCls(cls.trim());
+  setCls((cls+" lay-"+(C.lay||"dome")).trim());
   $("lab").textContent=lab;$("name").textContent=name;$("cd").textContent=cd;$("units").innerHTML=units;$("sub").innerHTML=sub;
   $("bg").style.setProperty("--glow",cls.includes("night")?"#00000000":cls.startsWith("near")||cls.startsWith("adhan")?"#e9b87230":cls.startsWith("iqama")?"#e9b8721c":"#7fa7b012");
   ribbon(now,T,next);
 }
 
-let ribKey="";
-const SKY={fajr:"#c98b8b",sunrise:"#f2c66d",dhuhr:"#e8e2c8",asr:"#e9b872",maghrib:"#d9643f",isha:"#6a70c0"};
+let ribKey="",domeKey="";
+const SKY={fajr:"#c98b8b",sunrise:"#f2c66d",dhuhr:"#efe6c8",asr:"#e9b872",maghrib:"#d9643f",isha:"#5b62b8"};
 function ribbon(now,T,next){
-  const key=T.fajr+"|"+next.t+"|"+C.fmt+"|"+Math.floor(now/6e4);
-  if(key===ribKey)return;ribKey=key;
-  $("rib").innerHTML=KEYS.map(k=>`<div class="pc ${T[k]===next.t?"next":""} ${T[k]<=now&&T[k]!==next.t?"past":""}" style="--c:${SKY[k]}"><div class="t n">${fmtT(T[k],true)}</div><div class="p">${nm(k,T.fri)}</div></div>`).join("");
+  const a=T.fajr-60*6e4,b=T.isha+60*6e4,pos=t=>Math.max(0,Math.min(100,(t-a)/(b-a)*100));
+  if((C.lay||"dome")==="dome"){dome(now,T,next,a,b);return}
+  const key=T.fajr+"|"+next.t+"|"+C.fmt;
+  if(key!==ribKey){ribKey=key;
+    $("mks").innerHTML=KEYS.map(k=>`<div class="mk ${T[k]===next.t?"next":""} ${T[k]<=now&&T[k]!==next.t?"past":""}" style="right:${pos(T[k])}%"><div class="t n">${fmtT(T[k],true)}</div><div class="p">${nm(k,T.fri)}</div></div>`).join("");
+    const st=[["#141c33",0]].concat(KEYS.map(k=>[SKY[k],pos(T[k])]),[["#141c33",100]]);
+    $("track").style.background="linear-gradient(to left,"+st.map(x=>x[0]+" "+x[1].toFixed(1)+"%").join(",")+")";
+  }
+  $("now").style.right=pos(now)+"%";
 }
+function dome(now,T,next,a,b){
+  const sv=$("dome"),W=innerWidth,H=innerHeight,u=Math.min(W,H)/100;
+  const key=[W,H,T.fajr,next.t,C.fmt,Math.floor(now/6e4)].join("|");if(key===domeKey)return;domeKey=key;
+  const cx=W/2,cy=H-6*u,rx=W/2-24*u,ry=H-27*u;
+  const f=t=>Math.max(0,Math.min(1,(t-a)/(b-a))),P=x=>[cx+rx*Math.cos(Math.PI*x),cy-ry*Math.sin(Math.PI*x)];
+  const gx=x=>((1-Math.cos(Math.PI*x))/2*100).toFixed(1);
+  let g=`<defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="${cx+rx}" y1="0" x2="${cx-rx}" y2="0"><stop offset="0%" stop-color="#1b2340"/>`+KEYS.map(k=>`<stop offset="${gx(f(T[k]))}%" stop-color="${SKY[k]}"/>`).join("")+`<stop offset="100%" stop-color="#1b2340"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#fff6dc"/><stop offset=".35" stop-color="#ffd58a"/><stop offset="1" stop-color="#ffb24a00"/></radialGradient></defs>`;
+  g+=`<path d="M${cx+rx} ${cy} A${rx} ${ry} 0 0 0 ${cx-rx} ${cy}" fill="none" stroke="url(#sg)" stroke-width="${1.2*u}" stroke-linecap="round" opacity=".9"/>`;
+  g+=`<line x1="${cx+rx+6*u}" y1="${cy}" x2="${cx-rx-6*u}" y2="${cy}" stroke="#ffffff22" stroke-width="${.3*u}"/>`;
+  for(const k of KEYS){const x=f(T[k]),[px,py]=P(x),nx=Math.cos(Math.PI*x),ny=-Math.sin(Math.PI*x),isN=T[k]===next.t,past=T[k]<=now&&!isN;
+    const side=Math.abs(nx)>.35,anc=nx>.35?"start":nx<-.35?"end":"middle",lx=side?px+Math.sign(nx)*3.2*u:px+nx*8*u,ly=side?py+1.5*u:py+ny*8.5*u;
+    g+=`<g opacity="${past?.4:1}"><circle cx="${px}" cy="${py}" r="${1.3*u}" fill="${isN?"#e9b872":"#06090b"}" stroke="${isN?"#e9b872":"#ffffffaa"}" stroke-width="${.45*u}"/>`+
+       `<text x="${lx}" y="${ly-1.2*u}" text-anchor="${anc}" font-family="Num,sans-serif" font-size="${5*u}" fill="#ece6d8" direction="ltr">${fmtT(T[k],true)}</text>`+
+       `<text x="${lx}" y="${ly+4*u}" text-anchor="${anc}" font-size="${3.9*u}" direction="ltr" fill="${isN?"#e9b872":"#b0b7b2"}" font-weight="${isN?600:400}">${nm(k,T.fri)}</text></g>`}
+  const [sx,sy]=P(f(now));g+=`<circle cx="${sx}" cy="${sy}" r="${6*u}" fill="url(#sun)"/><circle cx="${sx}" cy="${sy}" r="${1.8*u}" fill="#fff6dc"/>`;
+  sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.setAttribute("width",W);sv.setAttribute("height",H);sv.innerHTML=g;
+}
+addEventListener("resize",()=>{domeKey="";ribKey=""});
 
 /* burn-in care: drift the whole stage a few pixels every 2 minutes */
 let drift=0;setInterval(()=>{drift++;const x=Math.round(Math.sin(drift*1.7)*6),y=Math.round(Math.cos(drift*1.3)*6);$("stage").style.transform=`translate(${x}px,${y}px)`},12e4);
@@ -239,9 +277,9 @@ let drift=0;setInterval(()=>{drift++;const x=Math.round(Math.sin(drift*1.7)*6),y
 $("sCity").innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
 $("sIq").innerHTML=PR.map(k=>`<div><span>${NAMES[k]}</span><input class="n" type="number" min="0" max="60" data-k="${k}"></div>`).join("");
 $("sAdj").innerHTML=PR.map(k=>`<div><span>${NAMES[k]}</span><input class="n" type="number" min="-30" max="30" data-k="${k}"></div>`).join("");
-function openSet(){$("sCity").value=C.city;document.querySelectorAll("#sIq input").forEach(i=>i.value=C.iq[i.dataset.k]);document.querySelectorAll("#sAdj input").forEach(i=>i.value=C.adj[i.dataset.k]||0);$("sNear").value=C.near;$("sFmt").value=C.fmt;$("sNight").checked=C.night;$("sChime").checked=C.chime;$("set").classList.add("on");document.body.style.cursor="default"}
+function openSet(){$("sCity").value=C.city;document.querySelectorAll("#sIq input").forEach(i=>i.value=C.iq[i.dataset.k]);document.querySelectorAll("#sAdj input").forEach(i=>i.value=C.adj[i.dataset.k]||0);$("sNear").value=C.near;$("sFmt").value=C.fmt;$("sLay").value=C.lay||"dome";$("sNight").checked=C.night;$("sChime").checked=C.chime;$("set").classList.add("on");document.body.style.cursor="default"}
 function closeSet(){$("set").classList.remove("on");document.body.style.cursor=""}
-$("sSave").onclick=()=>{C.city=+$("sCity").value;document.querySelectorAll("#sIq input").forEach(i=>C.iq[i.dataset.k]=Math.max(0,Math.min(60,+i.value||0)));document.querySelectorAll("#sAdj input").forEach(i=>C.adj[i.dataset.k]=Math.max(-30,Math.min(30,+i.value||0)));C.near=Math.max(1,Math.min(60,+$("sNear").value||15));C.fmt=$("sFmt").value;C.night=$("sNight").checked;C.chime=$("sChime").checked;
+$("sSave").onclick=()=>{C.city=+$("sCity").value;document.querySelectorAll("#sIq input").forEach(i=>C.iq[i.dataset.k]=Math.max(0,Math.min(60,+i.value||0)));document.querySelectorAll("#sAdj input").forEach(i=>C.adj[i.dataset.k]=Math.max(-30,Math.min(30,+i.value||0)));C.near=Math.max(1,Math.min(60,+$("sNear").value||15));C.fmt=$("sFmt").value;C.lay=$("sLay").value;C.night=$("sNight").checked;C.chime=$("sChime").checked;
   try{localStorage.setItem("mawaqit",JSON.stringify(C))}catch(e){}cache={};ribKey="";chimed={};if(C.chime)chime("test",true);closeSet();render()};
 $("sClose").onclick=closeSet;
 const full=()=>{try{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}};

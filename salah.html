@@ -37,28 +37,38 @@ body{font-family:"IBM Plex Sans Arabic","Segoe UI","SF Arabic","Geeza Pro","Noto
 .now{position:absolute;top:7.2vmin;width:3.4vmin;height:3.4vmin;margin-right:-1.7vmin;border-radius:50%;background:#fff3d6;box-shadow:0 0 3vmin 1vmin #f6c77a88;transition:right 1s}
 /* dome layout */
 #dome{position:fixed;inset:0;pointer-events:none;transition:opacity 2s}
-body.lay-dome .rib{display:none}
-body:not(.lay-dome) #dome{display:none}
-body.lay-dome .mid{padding-top:12vmin}
-body.near #dome,body.adhan #dome,body.iqama #dome{opacity:.35}
-body.pray #dome{opacity:0}
+body:not(.lay-rib) .rib{display:none}
+body.lay-rib #dome{display:none}
+.ago{font-size:3.7vmin;color:var(--dim);margin-top:.6vmin;min-height:1.4em}
+.ago b,.lab b{font-weight:500;color:var(--ink)}
+body.lay-dome .mid{padding-top:4vmin}
+body.lay-dome .cd{font-size:19vmin}body.lay-dome .name{font-size:14vmin}
+/* mihrab */
+body.lay-mihrab .mid{padding-top:15vmin}
+body.lay-mihrab .cd{font-size:18vmin}body.lay-mihrab .name{font-size:13vmin}body.lay-mihrab .lab{font-size:5.6vmin}
+/* dunes */
+body.lay-dunes .mid{padding-bottom:33vmin}
+body.lay-dunes .units{font-size:3vmin;margin-top:0}body.lay-dunes .cd{font-size:17vmin}body.lay-dunes .name{font-size:12vmin}body.lay-dunes .lab{font-size:5.4vmin}
+body.lay-dunes .sub{font-size:4.8vmin;margin-top:.4vmin}
+/* ring */
+body.lay-ring .top{position:absolute;left:3vmin;top:-1vmin;width:calc(100vw - 111vmin);flex-direction:column-reverse;align-items:flex-start;gap:1vmin}
+body.lay-ring .clock{font-size:14vmin}
+body.lay-ring .mid{position:absolute;right:2vmin;top:0;bottom:0;width:90vmin}
+body.lay-ring .cd{font-size:19vmin}body.lay-ring .name{font-size:14vmin}body.lay-ring .lab{font-size:6vmin}body.lay-ring .sub{font-size:5vmin}
+body.near #dome,body.adhan #dome,body.iqama #dome,body.pray #dome{opacity:.6}
 /* states */
-body.near .lab{font-size:7vmin;color:var(--acc)}
-body.near .cd{font-size:30vmin;color:var(--acc)}
+body.near .lab{color:var(--acc)}
+body.near.near .cd{font-size:24vmin;color:var(--acc)}
 body.near .rib{opacity:.35}
-body.adhan .name{font-size:22vmin;animation:breathe 4s ease-in-out infinite}
+body.adhan.adhan .name{font-size:17vmin;animation:breathe 4s ease-in-out infinite}
 body.adhan .cd,body.adhan .units{display:none}
 body.adhan .rib{opacity:.25}
-body.iqama .cd{font-size:30vmin}
+body.iqama.iqama .cd,body.pray.pray .cd{font-size:23vmin}
 body.iqama .rib{opacity:.3}
-body.pray{--ink:#6d6a63;--dim:#3e403e}
-body.pray .cd,body.pray .units,body.pray .rib{opacity:0}
-body.night{--bg:#000;--ink:#7d5f3e;--dim:#4a3a29;--acc:#a06e3c;--glow:#00000000}
-body.night .rib{opacity:0}
-body.night .name{font-size:16vmin}
-body.night .cd{font-size:24vmin}
-body.night #dome{opacity:0}
-body.night.wake{--ink:#c29a69;--dim:#6e5940;--acc:#d0955a}
+body.pray .cd{color:#9fc7a6}
+body.pray .rib{opacity:.4}
+body.night{--bg:#000;--ink:#c9a270;--dim:#8f7350;--acc:#e0a45c;--glow:#00000000}
+body.night #dome{opacity:.85}
 @keyframes breathe{50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* settings */
@@ -89,6 +99,7 @@ body.night.wake{--ink:#c29a69;--dim:#6e5940;--acc:#d0955a}
     <div class="cd n" id="cd"></div>
     <div class="units" id="units"></div>
     <div class="sub" id="sub"></div>
+    <div class="ago" id="ago"></div>
   </div>
   <div class="rib" id="rib"><div class="track" id="track"></div><div id="mks"></div><div class="now" id="now"></div></div>
 </main>
@@ -104,8 +115,8 @@ body.night.wake{--ink:#c29a69;--dim:#6e5940;--acc:#d0955a}
     <div><label for="sNear">يبدأ العدّ الكبير قبل الأذان بـ (دقيقة)</label><input id="sNear" type="number" min="1" max="60"></div>
     <div><label for="sFmt">صيغة الوقت</label><select id="sFmt"><option value="12">12 ساعة</option><option value="24">24 ساعة</option></select></div>
   </div>
-  <label for="sLay">شكل الخط الزمني</label><select id="sLay"><option value="dome">قبّة السماء</option><option value="rib">شريط الأفق</option></select>
-  <label class="sw"><input type="checkbox" id="sNight"> الوضع الليلي الخافت (من بعد العشاء بساعة إلى قبل الفجر)</label>
+  <label for="sLay">شكل الخط الزمني</label><select id="sLay"><option value="dome">قبّة السماء</option><option value="mihrab">المحراب</option><option value="dunes">كثبان النفود</option><option value="ring">الحلقة والقائمة</option><option value="rib">شريط الأفق</option></select>
+  <label class="sw"><input type="checkbox" id="sNight"> ألوان ليلية دافئة (من بعد العشاء بساعة إلى الفجر)</label>
   <label class="sw"><input type="checkbox" id="sChime"> نغمة هادئة قبل الأذان بـ ١٠ دقائق وعند دخول الوقت</label>
   <div class="acts"><button class="pri" id="sSave">حفظ</button><button id="sFull">ملء الشاشة</button><button id="sClose">إغلاق</button></div>
   <p class="hint">المواقيت تنحسب داخل الملف حسب تقويم أم القرى، بدون إنترنت. الفرق المتوقع دقيقة أو أقل. افتح الإعدادات بالضغط على الشاشة أو أي زر في الكيبورد، و F لملء الشاشة.</p>
@@ -122,6 +133,7 @@ const PR=["fajr","dhuhr","asr","maghrib","isha"];
 const DEF={city:0,iq:{fajr:25,dhuhr:20,asr:20,maghrib:10,isha:20},adj:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},near:15,fmt:"12",night:true,chime:false,lay:"dome"};
 let C=JSON.parse(JSON.stringify(DEF));
 try{const t=localStorage.getItem("mawaqit");if(t)C=Object.assign(C,JSON.parse(t))}catch(e){}
+if(C.lv!==2){C.lay="dunes";C.lv=2} /* switch screens with older saved settings to the dunes look once */
 
 // Umm al-Qura style prayer times (Fajr 18.5°, Isha = Maghrib + 90 min, 120 in Ramadan), standard Asr.
 function prayerTimes(y, m, d, lat, lng, tz, opts) {
@@ -180,6 +192,8 @@ function dayTimes(y,m,d){
   const ev={};for(const k of KEYS)ev[k]=base+o[k]*6e4;
   ev.fri=new Date(Date.UTC(y,m-1,d)).getUTCDay()===5;return ev;
 }
+const cnt=(n,one,two,few,many)=>n===1?one:n===2?two:n>=3&&n<=10?n+" "+few:n+" "+many;
+function dur(ms){const m=Math.floor(ms/6e4),h=Math.floor(m/60),r=m%60,H=cnt(h,"ساعة","ساعتين","ساعات","ساعة"),M=cnt(r,"دقيقة","دقيقتين","دقايق","دقيقة");return h&&r?H+" و"+M:h?H:r?M:"أقل من دقيقة"}
 const pad=n=>String(n).padStart(2,"0");
 function fmtT(ms,short){const d=ksa(ms);let h=d.getUTCHours(),mi=d.getUTCMinutes();if(C.fmt==="24")return pad(h)+":"+pad(mi);const ap=h<12?"ص":"م";h=h%12||12;return short?h+":"+pad(mi):[h+":"+pad(mi),ap]}
 function nm(k,fri){return k==="dhuhr"&&fri?"الجمعة":NAMES[k]}
@@ -187,6 +201,7 @@ function nm(k,fri){return k==="dhuhr"&&fri?"الجمعة":NAMES[k]}
 let cache={};
 function timesFor(ms){const d=ksa(ms),k=d.getUTCFullYear()+"-"+d.getUTCMonth()+"-"+d.getUTCDate();if(!cache[k]){cache={};cache[k]=dayTimes(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}return cache[k]}
 
+function timesNext(ms){const d=ksa(ms+864e5);return dayTimes(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
 /* list of events around now: yesterday isha → tomorrow fajr */
 function events(now){
   const out=[];for(const off of [-1,0,1]){const T=timesFor(now+off*864e5);for(const k of KEYS)out.push({k,t:T[k],fri:T.fri})}
@@ -212,13 +227,14 @@ function render(){
   const pr=ev.filter(e=>e.k!=="sunrise");
   const last=pr.filter(e=>e.t<=now).pop(),next=ev.find(e=>e.t>now);
   const sinceLast=last?now-last.t:1e12,iq=last?((last.k==="dhuhr"&&last.fri)?0:(C.iq[last.k]||0))*6e4:0;
-  let cls="",lab="",name="",cd="",units="",sub="";
+  let cls="",lab="",name="",cd="",units="",sub="",ago="";
+  const agoTxt=last?"مضى على أذان "+nm(last.k,last.fri)+" <b>"+dur(sinceLast)+"</b>":"";
   const left=next.t-now,nearMs=(C.near||15)*6e4;
   const nextName=nm(next.k,next.fri);
 
   if(last&&sinceLast<3*6e4){cls="adhan";lab="حان الآن وقت";name="أذان "+nm(last.k,last.fri);sub=iq?"الإقامة بعد "+Math.round(iq/6e4)+" دقيقة":"";chime("a"+last.t,true)}
-  else if(last&&iq&&sinceLast<iq){cls="iqama";const r=iq-sinceLast;lab="الإقامة بعد";name="صلاة "+nm(last.k);cd=pad(Math.floor(r/6e4))+":"+pad(Math.floor(r%6e4/1e3))}
-  else if(last&&sinceLast<iq+10*6e4&&!(last.k==="dhuhr"&&last.fri)){cls="pray";lab="الصلاة قائمة";name=nm(last.k)}
+  else if(last&&iq&&sinceLast<iq){cls="iqama";const r=iq-sinceLast;lab="باقي على إقامة";name="صلاة "+nm(last.k);cd=pad(Math.floor(r/6e4))+":"+pad(Math.floor(r%6e4/1e3));ago=agoTxt}
+  else if(last&&sinceLast<iq+10*6e4&&!(last.k==="dhuhr"&&last.fri)){cls="pray";const r=sinceLast-iq;lab="أقيمت";sub="منذ الإقامة";name="صلاة "+nm(last.k);cd=pad(Math.floor(r/6e4))+":"+pad(Math.floor(r%6e4/1e3));ago=agoTxt}
   else{
     if(left<=nearMs&&next.k!=="sunrise"){cls="near";lab="استعد لصلاة";name=nextName;cd=pad(Math.floor(left/6e4))+":"+pad(Math.floor(left%6e4/1e3));units="";
       if(left<=10*6e4)chime("n"+next.t,false)}
@@ -226,23 +242,25 @@ function render(){
       const mm=mi===60?0:mi,hh=mi===60?h+1:h;
       if(hh>0){cd=hh+":"+pad(mm);units="<span>دقيقة</span><span>ساعة</span>"}else{cd=String(mm);units="<span>دقيقة</span>"}}
     const at=fmtT(next.t);sub=(next.k==="sunrise"?"الشروق ":"الأذان ")+"<b class='n'>"+(Array.isArray(at)?at[0]+"</b> "+at[1]:at+"</b>");
-    if(next.k==="sunrise"&&last&&last.k==="fajr")sub+=" · وقت الفجر ممتد إلى الشروق";
+    ago=agoTxt;
   }
   // night mode: from isha+60min to fajr-20min (dim), last 20min before fajr "wake"
   const nextFajr=ev.find(e=>e.k==="fajr"&&e.t>now),lastIsha=ev.filter(e=>e.k==="isha"&&e.t<=now).pop();
   const lastFajr=ev.filter(e=>e.k==="fajr"&&e.t<=now).pop();
   if(C.night&&lastIsha&&nextFajr&&(!lastFajr||lastIsha.t>lastFajr.t)&&now-lastIsha.t>60*6e4){cls+=" night";if(nextFajr.t-now<20*6e4)cls+=" wake"}
   setCls((cls+" lay-"+(C.lay||"dome")).trim());
-  $("lab").textContent=lab;$("name").textContent=name;$("cd").textContent=cd;$("units").innerHTML=units;$("sub").innerHTML=sub;
+  $("lab").textContent=lab;$("name").textContent=name;$("cd").textContent=cd;$("units").innerHTML=units;$("sub").innerHTML=sub;$("ago").innerHTML=ago;
   $("bg").style.setProperty("--glow",cls.includes("night")?"#00000000":cls.startsWith("near")||cls.startsWith("adhan")?"#e9b87230":cls.startsWith("iqama")?"#e9b8721c":"#7fa7b012");
-  ribbon(now,T,next);
+  /* after isha the picture shows tomorrow's times */
+  const V=now>=T.isha+(cls.startsWith("iqama")||cls.startsWith("pray")||cls.startsWith("adhan")?1e12:0)?timesNext(now):T;
+  ribbon(now,V,next,last);
 }
 
 let ribKey="",domeKey="";
 const SKY={fajr:"#c98b8b",sunrise:"#f2c66d",dhuhr:"#efe6c8",asr:"#e9b872",maghrib:"#d9643f",isha:"#5b62b8"};
-function ribbon(now,T,next){
+function ribbon(now,T,next,last){
   const a=T.fajr-60*6e4,b=T.isha+60*6e4,pos=t=>Math.max(0,Math.min(100,(t-a)/(b-a)*100));
-  if((C.lay||"dome")==="dome"){dome(now,T,next,a,b);return}
+  if((C.lay||"dome")!=="rib"){scene(now,T,next,last,a,b);return}
   const key=T.fajr+"|"+next.t+"|"+C.fmt;
   if(key!==ribKey){ribKey=key;
     $("mks").innerHTML=KEYS.map(k=>`<div class="mk ${T[k]===next.t?"next":""} ${T[k]<=now&&T[k]!==next.t?"past":""}" style="right:${pos(T[k])}%"><div class="t n">${fmtT(T[k],true)}</div><div class="p">${nm(k,T.fri)}</div></div>`).join("");
@@ -251,22 +269,62 @@ function ribbon(now,T,next){
   }
   $("now").style.right=pos(now)+"%";
 }
-function dome(now,T,next,a,b){
-  const sv=$("dome"),W=innerWidth,H=innerHeight,u=Math.min(W,H)/100;
-  const key=[W,H,T.fajr,next.t,C.fmt,Math.floor(now/6e4)].join("|");if(key===domeKey)return;domeKey=key;
-  const cx=W/2,cy=H-6*u,rx=W/2-24*u,ry=H-27*u;
-  const f=t=>Math.max(0,Math.min(1,(t-a)/(b-a))),P=x=>[cx+rx*Math.cos(Math.PI*x),cy-ry*Math.sin(Math.PI*x)];
-  const gx=x=>((1-Math.cos(Math.PI*x))/2*100).toFixed(1);
-  let g=`<defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="${cx+rx}" y1="0" x2="${cx-rx}" y2="0"><stop offset="0%" stop-color="#1b2340"/>`+KEYS.map(k=>`<stop offset="${gx(f(T[k]))}%" stop-color="${SKY[k]}"/>`).join("")+`<stop offset="100%" stop-color="#1b2340"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#fff6dc"/><stop offset=".35" stop-color="#ffd58a"/><stop offset="1" stop-color="#ffb24a00"/></radialGradient></defs>`;
-  g+=`<path d="M${cx+rx} ${cy} A${rx} ${ry} 0 0 0 ${cx-rx} ${cy}" fill="none" stroke="url(#sg)" stroke-width="${1.2*u}" stroke-linecap="round" opacity=".9"/>`;
+
+const X=(x,y,t,sz,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" direction="ltr" font-size="${sz}" ${o.n?'font-family="Num,sans-serif"':""} font-weight="${o.w||400}" style="fill:${o.c||"var(--ink)"}">${t}</text>`;
+const moon=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*1.45}" fill="#dfe4f5" opacity=".1"/><path d="M${x+r*.4} ${y-r} A${r} ${r} 0 1 0 ${x+r*.4} ${y+r} A${r*1.25} ${r*1.25} 0 0 1 ${x+r*.4} ${y-r}Z" fill="#f0e6cf"/>`;
+function scene(now,T,next,last,a,b){
+  const sv=$("dome"),W=innerWidth,H=innerHeight,u=Math.min(W,H)/100,lay=C.lay||"dome";
+  const key=[lay,W,H,T.fajr,next.t,C.fmt,Math.floor(now/6e4)].join("|");if(key===domeKey)return;domeKey=key;
+  const f=t=>Math.max(0,Math.min(1,(t-a)/(b-a))),isN=k=>T[k]===next.t,past=k=>T[k]<=now&&!isN(k),night=now<T.fajr||now>=T.isha;
+  const A={W,H,u,f,isN,past,night,now,T,next,last,prog:last?Math.max(0,Math.min(1,(now-last.t)/(next.t-last.t))):0,
+    np:night&&last&&last.k==="isha"&&next.k==="fajr"?(now-last.t)/(next.t-last.t):0};
+  sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.setAttribute("width",W);sv.setAttribute("height",H);
+  sv.innerHTML=`<defs><radialGradient id="sun"><stop offset="0" stop-color="#fff6dc"/><stop offset=".35" stop-color="#ffd58a"/><stop offset="1" stop-color="#ffb24a" stop-opacity="0"/></radialGradient></defs>`+({dome:sDome,mihrab:sMihrab,dunes:sDunes,ring:sRing}[lay]||sDome)(A);
+}
+function sDome({W,H,u,f,isN,past,night,now,T,np}){
+  const cx=W/2,cy=H-6*u,rx=W/2-24*u,ry=H-27*u,P=x=>[cx+rx*Math.cos(Math.PI*x),cy-ry*Math.sin(Math.PI*x)],gx=x=>((1-Math.cos(Math.PI*x))/2*100).toFixed(1);
+  let g=`<defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="${cx+rx}" y1="0" x2="${cx-rx}" y2="0"><stop offset="0%" stop-color="#1b2340"/>`+KEYS.map(k=>`<stop offset="${gx(f(T[k]))}%" stop-color="${SKY[k]}"/>`).join("")+`<stop offset="100%" stop-color="#1b2340"/></linearGradient></defs>`;
+  g+=`<path d="M${cx+rx} ${cy} A${rx} ${ry} 0 0 0 ${cx-rx} ${cy}" fill="none" stroke="url(#sg)" stroke-width="${1.2*u}" stroke-linecap="round" opacity="${night?.5:.9}"/>`;
   g+=`<line x1="${cx+rx+6*u}" y1="${cy}" x2="${cx-rx-6*u}" y2="${cy}" stroke="#ffffff22" stroke-width="${.3*u}"/>`;
-  for(const k of KEYS){const x=f(T[k]),[px,py]=P(x),nx=Math.cos(Math.PI*x),ny=-Math.sin(Math.PI*x),isN=T[k]===next.t,past=T[k]<=now&&!isN;
-    const side=Math.abs(nx)>.35,anc=nx>.35?"start":nx<-.35?"end":"middle",lx=side?px+Math.sign(nx)*3.2*u:px+nx*8*u,ly=side?py+1.5*u:py+ny*8.5*u;
-    g+=`<g opacity="${past?.4:1}"><circle cx="${px}" cy="${py}" r="${1.3*u}" fill="${isN?"#e9b872":"#06090b"}" stroke="${isN?"#e9b872":"#ffffffaa"}" stroke-width="${.45*u}"/>`+
-       `<text x="${lx}" y="${ly-1.2*u}" text-anchor="${anc}" font-family="Num,sans-serif" font-size="${5*u}" fill="#ece6d8" direction="ltr">${fmtT(T[k],true)}</text>`+
-       `<text x="${lx}" y="${ly+4*u}" text-anchor="${anc}" font-size="${3.9*u}" direction="ltr" fill="${isN?"#e9b872":"#b0b7b2"}" font-weight="${isN?600:400}">${nm(k,T.fri)}</text></g>`}
-  const [sx,sy]=P(f(now));g+=`<circle cx="${sx}" cy="${sy}" r="${6*u}" fill="url(#sun)"/><circle cx="${sx}" cy="${sy}" r="${1.8*u}" fill="#fff6dc"/>`;
-  sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.setAttribute("width",W);sv.setAttribute("height",H);sv.innerHTML=g;
+  for(const k of KEYS){const x=f(T[k]),[px,py]=P(x),nx=Math.cos(Math.PI*x),ny=-Math.sin(Math.PI*x),n=isN(k),side=Math.abs(nx)>.35,an=nx>.35?"start":nx<-.35?"end":"middle",lx=side?px+Math.sign(nx)*3.2*u:px+nx*8*u,ly=side?py+1.5*u-ny*ny*8*u:py+ny*8.5*u;
+    g+=`<g opacity="${past(k)?.45:1}"><circle cx="${px}" cy="${py}" r="${1.3*u}" style="fill:${n?"var(--acc)":"var(--bg)"};stroke:${n?"var(--acc)":"var(--dim)"}" stroke-width="${.45*u}"/>`+X(lx,ly-1.2*u,fmtT(T[k],true),5.2*u,{a:an,n:1})+X(lx,ly+4*u,nm(k,T.fri),4.2*u,{a:an,c:n?"var(--acc)":"var(--dim)",w:n?600:400})+`</g>`}
+  if(night)g+=moon(cx-rx+2*rx*np,cy,2*u);
+  else{const [sx,sy]=P(f(now));g+=`<circle cx="${sx}" cy="${sy}" r="${6*u}" fill="url(#sun)"/><circle cx="${sx}" cy="${sy}" r="${1.8*u}" fill="#fff6dc"/>`}
+  return g;
+}
+function sMihrab({W,H,u,isN,past,night,T,prog}){
+  const cx=W/2,w=39*u,bot=H-3*u,sp=46*u,top=7*u;
+  const arch=(w,top,sp)=>`M${cx-w} ${bot} V${sp} C${cx-w} ${sp-17*u} ${cx-w*.52} ${top+13*u} ${cx} ${top} C${cx+w*.52} ${top+13*u} ${cx+w} ${sp-17*u} ${cx+w} ${sp} V${bot}Z`;
+  const lvl=bot-(bot-top)*prog;
+  let g=`<defs><clipPath id="mc"><path d="${arch(w,top,sp)}"/></clipPath><linearGradient id="ml" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b872" stop-opacity="0"/><stop offset=".22" stop-color="#e9b872" stop-opacity=".22"/><stop offset="1" stop-color="#c9713a" stop-opacity=".42"/></linearGradient></defs>`;
+  g+=`<path d="${arch(w,top,sp)}" fill="#ffffff07"/><g clip-path="url(#mc)"><rect x="${cx-w}" y="${lvl}" width="${2*w}" height="${bot-lvl}" fill="url(#ml)"/></g>`;
+  g+=`<path d="${arch(w,top,sp)}" fill="none" style="stroke:var(--acc)" stroke-width="${.7*u}"/><path d="${arch(w+2.4*u,top-3.4*u,sp-.6*u)}" fill="none" style="stroke:var(--acc)" stroke-width="${.25*u}" opacity=".5"/>`;
+  const col=(cx-w-2*u)/2;
+  KEYS.forEach((k,i)=>{const x=i<3?W-col:col,y=(37+(i%3)*23)*u,n=isN(k);
+    g+=`<g opacity="${past(k)?.45:1}">`+X(x,y,nm(k,T.fri),5.4*u,{c:n?"var(--acc)":"var(--dim)",w:n?600:400})+X(x,y+8.6*u,fmtT(T[k],true),8.6*u,{n:1,c:n?"var(--acc)":"var(--ink)"})+`</g>`;
+    if(i%3<2)g+=`<line x1="${x-9*u}" x2="${x+9*u}" y1="${y+13.4*u}" y2="${y+13.4*u}" stroke="#ffffff1c" stroke-width="${.25*u}"/>`});
+  return g;
+}
+function sDunes({W,H,u,f,isN,past,night,now,T,np}){
+  const raw=(now-T.sunrise)/(T.maghrib-T.sunrise),up=raw>=0&&raw<=1,x01=night?1-np:Math.max(0,Math.min(1,raw)),px=x=>W-(W*.06+W*.88*x),sx=night?W*.06+W*.88*np:px(x01),day=night?0:Math.sin(Math.PI*x01),low=night?0:1-day;
+  const sky=night?["#02040a","#0d1428"]:["#070d14",low>.75?"#5a2b22":low>.3?"#4a3322":"#2a3038"];
+  const ry=H-25*u,sy=ry+(night?0:1.2)*u;
+  let g=`<defs><linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".72" stop-color="${sky[1]}"/></linearGradient><linearGradient id="d1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?"#2b2a35":"#a8683c"}"/><stop offset="1" stop-color="${night?"#0b0b12":"#3a2013"}"/></linearGradient><linearGradient id="d2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?"#1b1b26":"#6d3d22"}"/><stop offset="1" stop-color="${night?"#050509":"#1c0f09"}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#dk)"/>`;
+  if(night)for(let i=0;i<60;i++)g+=`<circle cx="${(i*61.803%100)/100*W}" cy="${(i*i*7.13+i*23.7)%64/100*H}" r="${(i%5?.13:.25)*u}" fill="#fff" opacity="${.2+(i*7%10)/20}"/>`;
+  g+=night?moon(sx,sy,3*u):`<circle cx="${sx}" cy="${sy}" r="${17*u}" fill="url(#sun)" opacity="${up?.5:.22}"/>`+(up?`<circle cx="${sx}" cy="${sy}" r="${4.6*u}" fill="#ffe9b8"/>`:"");
+  g+=`<path d="M0 ${ry+3*u} C${W*.16} ${ry-5*u} ${W*.27} ${ry-3*u} ${W*.4} ${ry+2*u} S${W*.66} ${ry-4*u} ${W*.79} ${ry-2*u} S${W*.93} ${ry+4*u} ${W} ${ry} V${H} H0Z" fill="url(#d1g)"/>`;
+  g+=`<path d="M0 ${ry+9*u} C${W*.2} ${ry+2*u} ${W*.36} ${ry+9*u} ${W*.55} ${ry+6*u} S${W*.86} ${ry+2*u} ${W} ${ry+8*u} V${H} H0Z" fill="url(#d2g)"/>`;
+  KEYS.forEach((k,i)=>{const x=W-(W/6)*(i+.5),n=isN(k);g+=`<g opacity="${past(k)?.5:1}">`+X(x,H-9.4*u,fmtT(T[k],true),6.6*u,{n:1,c:n?"#ffd58a":"#f4ead6"})+X(x,H-3.6*u,nm(k,T.fri),4.5*u,{c:n?"#ffd58a":"#d9c6a8",w:n?600:400})+`</g>`});
+  return g;
+}
+function sRing({W,H,u,isN,past,T,prog}){
+  const cx=W-51*u,cy=H/2,r=44*u,c=2*Math.PI*r;let g="";
+  for(let i=0;i<60;i++){const t=i/60*2*Math.PI,on=i/60<=prog,r1=r-1.6*u,r2=r+1.6*u;g+=`<line x1="${cx+r1*Math.sin(t)}" y1="${cy-r1*Math.cos(t)}" x2="${cx+r2*Math.sin(t)}" y2="${cy-r2*Math.cos(t)}" style="stroke:${on?"var(--acc)":"#ffffff24"}" stroke-width="${.9*u}" stroke-linecap="round"/>`}
+  const t=prog*2*Math.PI,sx=cx+r*Math.sin(t),sy=cy-r*Math.cos(t);g+=`<circle cx="${sx}" cy="${sy}" r="${5*u}" fill="url(#sun)"/><circle cx="${sx}" cy="${sy}" r="${1.7*u}" fill="#fff6dc"/>`;
+  const xl=7*u,xr=W-104*u,y0=41.5*u,h=10.4*u;
+  KEYS.forEach((k,i)=>{const y=y0+i*h,n=isN(k);if(n)g+=`<rect x="${xl-3*u}" y="${y-7*u}" width="${xr-xl+6*u}" height="${h-.6*u}" rx="${2*u}" style="fill:var(--acc)"/>`;
+    const co=n?"#1a1206":"var(--ink)";g+=`<g opacity="${past(k)?.42:1}">`+X(xr,y,nm(k,T.fri),6.2*u,{a:"end",c:co,w:n?600:400})+X(xl,y+.3*u,fmtT(T[k],true),7*u,{a:"start",n:1,c:co})+`</g>`});
+  return g;
 }
 addEventListener("resize",()=>{domeKey="";ribKey=""});
 
@@ -280,7 +338,7 @@ $("sAdj").innerHTML=PR.map(k=>`<div><span>${NAMES[k]}</span><input class="n" typ
 function openSet(){$("sCity").value=C.city;document.querySelectorAll("#sIq input").forEach(i=>i.value=C.iq[i.dataset.k]);document.querySelectorAll("#sAdj input").forEach(i=>i.value=C.adj[i.dataset.k]||0);$("sNear").value=C.near;$("sFmt").value=C.fmt;$("sLay").value=C.lay||"dome";$("sNight").checked=C.night;$("sChime").checked=C.chime;$("set").classList.add("on");document.body.style.cursor="default"}
 function closeSet(){$("set").classList.remove("on");document.body.style.cursor=""}
 $("sSave").onclick=()=>{C.city=+$("sCity").value;document.querySelectorAll("#sIq input").forEach(i=>C.iq[i.dataset.k]=Math.max(0,Math.min(60,+i.value||0)));document.querySelectorAll("#sAdj input").forEach(i=>C.adj[i.dataset.k]=Math.max(-30,Math.min(30,+i.value||0)));C.near=Math.max(1,Math.min(60,+$("sNear").value||15));C.fmt=$("sFmt").value;C.lay=$("sLay").value;C.night=$("sNight").checked;C.chime=$("sChime").checked;
-  try{localStorage.setItem("mawaqit",JSON.stringify(C))}catch(e){}cache={};ribKey="";chimed={};if(C.chime)chime("test",true);closeSet();render()};
+  try{localStorage.setItem("mawaqit",JSON.stringify(C))}catch(e){}cache={};ribKey="";domeKey="";chimed={};if(C.chime)chime("test",true);closeSet();render()};
 $("sClose").onclick=closeSet;
 const full=()=>{try{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}};
 $("sFull").onclick=()=>{full();closeSet()};
@@ -290,7 +348,7 @@ document.addEventListener("keydown",e=>{if($("set").classList.contains("on")){if
 
 render();setInterval(render,1000);
 /* auto-refresh every 30 min so remote edits reach the screen; skipped near adhan/iqama */
-setInterval(()=>{const c=document.body.className;if(/near|adhan|iqama/.test(c)||$("set").classList.contains("on"))return;location.reload()},30*6e4);
+setInterval(()=>{const c=document.body.className;if(/near|adhan|iqama|pray/.test(c)||$("set").classList.contains("on"))return;location.reload()},30*6e4);
 }
 </script>
 </body>

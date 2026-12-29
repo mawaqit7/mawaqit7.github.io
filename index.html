@@ -69,6 +69,15 @@ body.pray .cd{color:#9fc7a6}
 body.pray .rib{opacity:.4}
 body.night{--bg:#000;--ink:#c9a270;--dim:#8f7350;--acc:#e0a45c;--glow:#00000000}
 body.night #dome{opacity:.85}
+/* sleep: black screen, only a very dim countdown and clock */
+body.sleep.sleep{--bg:#000;--ink:#4f2a12;--dim:#381d0d;--acc:#4f2a12}
+body.sleep #dome,body.sleep #bg,body.sleep .rib,body.sleep .date,body.sleep .units,body.sleep .sub,body.sleep .ago{display:none!important}
+body.sleep .top{position:static!important;width:auto!important;flex-direction:row!important}
+body.sleep .mid{position:static!important;width:auto!important;padding:0!important}
+body.sleep .clock{font-size:8vmin!important}
+body.sleep .lab{font-size:4.5vmin!important;color:var(--dim)!important}
+body.sleep .name{font-size:9vmin!important;font-weight:400!important;animation:none!important}
+body.sleep .cd{font-size:17vmin!important;font-weight:300!important;color:var(--ink)!important}
 @keyframes breathe{50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* settings */
@@ -115,7 +124,7 @@ body.night #dome{opacity:.85}
     <div><label for="sNear">يبدأ العدّ الكبير قبل الأذان بـ (دقيقة)</label><input id="sNear" type="number" min="1" max="60"></div>
     <div><label for="sFmt">صيغة الوقت</label><select id="sFmt"><option value="12">12 ساعة</option><option value="24">24 ساعة</option></select></div>
   </div>
-  <label for="sLay">شكل الخط الزمني</label><select id="sLay"><option value="dome">قبّة السماء</option><option value="mihrab">المحراب</option><option value="dunes">كثبان النفود</option><option value="ring">الحلقة والقائمة</option><option value="rib">شريط الأفق</option></select>
+  <label for="sLay">شكل الخط الزمني</label><select id="sLay"><option value="dome">قبّة السماء</option><option value="mihrab">المحراب</option><option value="dunes">كثبان النفود</option><option value="ring">الحلقة والقائمة</option><option value="rib">شريط الأفق</option><option value="sleep">وضع النوم (خافت جداً)</option></select>
   <label class="sw"><input type="checkbox" id="sNight"> ألوان ليلية دافئة (من بعد العشاء بساعة إلى الفجر)</label>
   <label class="sw"><input type="checkbox" id="sChime"> نغمة هادئة قبل الأذان بـ ١٠ دقائق وعند دخول الوقت</label>
   <div class="acts"><button class="pri" id="sSave">حفظ</button><button id="sFull">ملء الشاشة</button><button id="sClose">إغلاق</button></div>
@@ -133,6 +142,9 @@ const PR=["fajr","dhuhr","asr","maghrib","isha"];
 const DEF={city:0,iq:{fajr:25,dhuhr:20,asr:20,maghrib:10,isha:20},adj:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},near:15,fmt:"12",night:true,chime:false,lay:"dome"};
 let C=JSON.parse(JSON.stringify(DEF));
 try{const t=localStorage.getItem("mawaqit");if(t)C=Object.assign(C,JSON.parse(t))}catch(e){}
+/* one-off sleep window: ends by itself, or when settings are saved */
+const SLEEP_UNTIL=Date.parse("2026-12-30T05:00:00+03:00");
+const asleep=()=>C.lay==="sleep"||(Date.now()<SLEEP_UNTIL&&C.woke!==SLEEP_UNTIL);
 if(C.lv!==2){C.lay="dunes";C.lv=2} /* switch screens with older saved settings to the dunes look once */
 
 // Umm al-Qura style prayer times (Fajr 18.5°, Isha = Maghrib + 90 min, 120 in Ramadan), standard Asr.
@@ -248,9 +260,10 @@ function render(){
   const nextFajr=ev.find(e=>e.k==="fajr"&&e.t>now),lastIsha=ev.filter(e=>e.k==="isha"&&e.t<=now).pop();
   const lastFajr=ev.filter(e=>e.k==="fajr"&&e.t<=now).pop();
   if(C.night&&lastIsha&&nextFajr&&(!lastFajr||lastIsha.t>lastFajr.t)&&now-lastIsha.t>60*6e4){cls+=" night";if(nextFajr.t-now<20*6e4)cls+=" wake"}
-  setCls((cls+" lay-"+(C.lay||"dome")).trim());
+  setCls((cls+" lay-"+(C.lay||"dome")+(asleep()?" sleep":"")).trim());
   $("lab").textContent=lab;$("name").textContent=name;$("cd").textContent=cd;$("units").innerHTML=units;$("sub").innerHTML=sub;$("ago").innerHTML=ago;
   $("bg").style.setProperty("--glow",cls.includes("night")?"#00000000":cls.startsWith("near")||cls.startsWith("adhan")?"#e9b87230":cls.startsWith("iqama")?"#e9b8721c":"#7fa7b012");
+  if(asleep()){domeKey="";return}
   /* after isha the picture shows tomorrow's times */
   const V=now>=T.isha+(cls.startsWith("iqama")||cls.startsWith("pray")||cls.startsWith("adhan")?1e12:0)?timesNext(now):T;
   ribbon(now,V,next,last);
@@ -337,7 +350,7 @@ $("sIq").innerHTML=PR.map(k=>`<div><span>${NAMES[k]}</span><input class="n" type
 $("sAdj").innerHTML=PR.map(k=>`<div><span>${NAMES[k]}</span><input class="n" type="number" min="-30" max="30" data-k="${k}"></div>`).join("");
 function openSet(){$("sCity").value=C.city;document.querySelectorAll("#sIq input").forEach(i=>i.value=C.iq[i.dataset.k]);document.querySelectorAll("#sAdj input").forEach(i=>i.value=C.adj[i.dataset.k]||0);$("sNear").value=C.near;$("sFmt").value=C.fmt;$("sLay").value=C.lay||"dome";$("sNight").checked=C.night;$("sChime").checked=C.chime;$("set").classList.add("on");document.body.style.cursor="default"}
 function closeSet(){$("set").classList.remove("on");document.body.style.cursor=""}
-$("sSave").onclick=()=>{C.city=+$("sCity").value;document.querySelectorAll("#sIq input").forEach(i=>C.iq[i.dataset.k]=Math.max(0,Math.min(60,+i.value||0)));document.querySelectorAll("#sAdj input").forEach(i=>C.adj[i.dataset.k]=Math.max(-30,Math.min(30,+i.value||0)));C.near=Math.max(1,Math.min(60,+$("sNear").value||15));C.fmt=$("sFmt").value;C.lay=$("sLay").value;C.night=$("sNight").checked;C.chime=$("sChime").checked;
+$("sSave").onclick=()=>{C.city=+$("sCity").value;document.querySelectorAll("#sIq input").forEach(i=>C.iq[i.dataset.k]=Math.max(0,Math.min(60,+i.value||0)));document.querySelectorAll("#sAdj input").forEach(i=>C.adj[i.dataset.k]=Math.max(-30,Math.min(30,+i.value||0)));C.near=Math.max(1,Math.min(60,+$("sNear").value||15));C.fmt=$("sFmt").value;C.lay=$("sLay").value;C.woke=SLEEP_UNTIL;C.night=$("sNight").checked;C.chime=$("sChime").checked;
   try{localStorage.setItem("mawaqit",JSON.stringify(C))}catch(e){}cache={};ribKey="";domeKey="";chimed={};if(C.chime)chime("test",true);closeSet();render()};
 $("sClose").onclick=closeSet;
 const full=()=>{try{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}};
@@ -348,7 +361,7 @@ document.addEventListener("keydown",e=>{if($("set").classList.contains("on")){if
 
 render();setInterval(render,1000);
 /* auto-refresh every 30 min so remote edits reach the screen; skipped near adhan/iqama */
-setInterval(()=>{const c=document.body.className;if(/near|adhan|iqama|pray/.test(c)||$("set").classList.contains("on"))return;location.reload()},30*6e4);
+setInterval(()=>{const c=document.body.className;if((/near|adhan|iqama|pray/.test(c)&&!/sleep/.test(c))||$("set").classList.contains("on"))return;location.reload()},30*6e4);
 }
 </script>
 </body>
